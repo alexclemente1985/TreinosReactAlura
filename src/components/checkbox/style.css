@@ -1,0 +1,23 @@
+.CheckboxRoot {
+  background-color: #ffffff;
+  width: 18px;
+  height: 18px;
+  border-radius: 2px;
+  display: flex;
+  align-items: start;
+  justify-content: center;
+  border: 2px solid #49454f;
+}
+
+.CheckboxRoot:hover {
+  background-color: #49454f;
+}
+
+.CheckboxRoot:focus {
+  box-shadow: 0 0 0 1px #000000;
+}
+
+.CheckboxRoot[data-state="checked"] {
+  background-color: #6750a4;
+  border: none;
+}

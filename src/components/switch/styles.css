@@ -1,0 +1,32 @@
+.SwitchRoot {
+  width: 42px;
+  height: 25px;
+  background-color: #fff;
+  border-color: #49454f;
+  border-radius: 9999px;
+  position: relative;
+}
+
+.SwitchRoot[data-state="checked"] {
+  background-color: #E6E0E9;
+}
+
+.SwitchThumb {
+  width: 10px;
+  height: 10px;
+  background-color: #6750a4;
+  border-radius: 9999px;
+  transition: transform 100ms;
+  transform: translateX(-6px) translateY(-0.5px);
+}
+
+.SwitchThumb[data-state="checked"] {
+  transform: translateX(12px) translateY(-0.5px);
+}
+
+.Label {
+  color: #49454f;
+  font-size: 1rem;
+  padding-right: 15px;
+  user-select: none;
+}
