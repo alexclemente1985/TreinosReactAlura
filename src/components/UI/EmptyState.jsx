@@ -1,8 +1,8 @@
 import AddTaskButton from './AddTaskButton'
-import { useTheme } from '../../contexts/ThemeContext'
+//import { useTheme } from '../../contexts/ThemeContext'
 
 function EmptyState({ onAddTask }) {
-  const theme = useTheme()
+  const theme = useSelector(selectTheme)//useTheme()
   return (
     <div className="text-center py-8">
       <div className="mb-6">

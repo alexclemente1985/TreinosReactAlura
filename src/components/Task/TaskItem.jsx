@@ -1,7 +1,10 @@
-import { useTheme } from '../../contexts/ThemeContext'
+//import { useTheme } from '../../contexts/ThemeContext'
+
+import { useSelector } from "react-redux"
+import { selectTheme } from "../../store/slices/themeSlice"
 
 function TaskItem({ task, onToggleComplete, onEdit, onDelete }) {
-  const theme = useTheme()
+  const theme = useSelector(selectTheme)//useTheme()
   const handleToggle = () => {
     onToggleComplete(task.id)
   }
