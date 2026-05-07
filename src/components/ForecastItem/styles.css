@@ -1,0 +1,17 @@
+.forecast-item{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.forecast-temp{
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.2;       
+}
+
+.forecast-item img{
+    width: 24px;
+    
+}
