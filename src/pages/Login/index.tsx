@@ -1,16 +1,21 @@
 import { useState } from "react";
-import { Button } from "../Button";
-import { Fieldset } from "../Fieldset";
-import { Figure, Form, FormActions, Heading, Image } from "../Form";
-import { FormLabel } from "../FormLabel";
-import { TextField } from "../TextField";
+import { useAuthContext } from "../../app/hooks/useAuthContext";
+import { toast } from "react-toastify";
+import { useNavigate } from "react-router";
+import { Form } from "react-router-dom";
+import { Button } from "../../components/Button";
+import { Fieldset } from "../../components/Fieldset";
+import { Figure, Heading, FormActions, Image } from "../../components/Form";
+import { FormLabel } from "../../components/FormLabel";
+import { TextField } from "../../components/TextField";
 
-interface FormLoginProps {
-    onLogin: () => void
-}
 
-export const FormLogin = ({ onLogin }: FormLoginProps) => {
+export const Login = () => {
     const [credentials, setCredentials] = useState({ email: '', password: '' });
+
+    const { login } = useAuthContext()
+    const navigate = useNavigate()
+
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
@@ -20,10 +25,18 @@ export const FormLogin = ({ onLogin }: FormLoginProps) => {
         }));
     };
 
-    const loginUser = (evt: React.FormEvent<HTMLFormElement>) => {
+    const loginUser = async (evt: React.FormEvent<HTMLFormElement>) => {
         evt.preventDefault();
         console.log(credentials);
-        onLogin()
+        try{
+            await login(credentials.email, credentials.password)
+            
+            toast.success('Boas vindas ao AnyBank!')
+            navigate('/')
+        }
+        catch(e){
+            console.log('Falha ao efetuar o login: ',e)
+        }
     };
 
     return (

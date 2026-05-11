@@ -1,15 +1,21 @@
 import { useState } from "react";
-import { Button } from "../Button";
-import { Fieldset } from "../Fieldset";
-import { FormLabel } from "../FormLabel";
-import { TextField } from "../TextField";
-import { Figure, Form, FormActions, Heading, Image } from "../Form";
+import { CreateUser } from "../../domain/usecases/CreateUser";
+import { UserSupabaseRepository } from "../../infra/supabase/UserSupabaseRepository";
+import { toast } from "react-toastify";
+import { Form } from "react-router-dom";
+import { Button } from "../../components/Button";
+import { Fieldset } from "../../components/Fieldset";
+import { Figure, Heading, FormActions, Image } from "../../components/Form";
+import { FormLabel } from "../../components/FormLabel";
+import { TextField } from "../../components/TextField";
 
-interface FormRegisterProps {
-    onRegister: (user: { name: string, email: string, password: string }) => void
-}
+// interface FormRegisterProps {
+//     onRegister: (user: { name: string, email: string, password: string }) => void
+// }
 
-export const FormRegister = ({ onRegister }: FormRegisterProps) => {
+const createUser = new CreateUser(new UserSupabaseRepository());
+
+export const Register = () => {
     const [user, setUser] = useState({ name: '', email: '', password: '' });
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -20,10 +26,19 @@ export const FormRegister = ({ onRegister }: FormRegisterProps) => {
         }));
     };
 
-    const registerUser = (evt: React.FormEvent<HTMLFormElement>) => {
+    const registerUser = async (evt: React.FormEvent<HTMLFormElement>) => {
         evt.preventDefault();
-        console.log(user);
-        onRegister(user)
+        try{
+            await createUser.execute(user)
+            toast.success("Usuário registrado com sucesso!")
+            setUser({name: '', email: '', password: ''})
+        }
+        catch(e){
+            console.log("Falha no registro do usuário...")
+            toast.error("Falha no registro do usuário...")
+            
+        }
+        
     };
 
     return (

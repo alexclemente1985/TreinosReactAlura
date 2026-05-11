@@ -1,8 +1,14 @@
 import styled from "styled-components"
-import { Sidebar } from "./components/Sidebar"
-import { Account } from "./components/Account"
-import { TransactionForm } from "./components/TransactionForm"
-import { Statement } from "./components/Statement"
+import { Sidebar } from "../presentation/Sidebar"
+
+import { Account } from "../presentation/Account"
+import { Statement } from "../presentation/Statement"
+import { TransactionForm } from "../presentation/TransactionForm"
+import { useEffect, useState } from "react"
+import { ITransaction } from "../domain/entities/ITransaction"
+import { ListAllTransactions } from "../domain/usecases/ListAllTransactions"
+import { TransactionSupabaseRepository } from "../infra/supabase/TransactionSupabaseRepository"
+
 
 const Main = styled.main`
     flex-grow: 1;
@@ -38,8 +44,15 @@ const transactions = [
   }
 ];
 
+const listTransactions = new ListAllTransactions(new TransactionSupabaseRepository())
 
 const Home = () => {
+
+  const [transactions, setTransactions] = useState<ITransaction[]>([])
+
+  useEffect(()=>{
+    listTransactions.execute().then(data => setTransactions(data))
+  },[])
 
   return (
     <>
